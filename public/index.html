@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата через PayMe | Демо</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <h1>Оплата через PayMe</h1>
+    <label class="lang">Язык страницы PayMe
+      <select id="lang">
+        <option value="en">English (en)</option>
+        <option value="ru">Русский (ru, в основном английский)</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+<div id="public-note" class="wrap public-note" hidden>
+  <p><strong>Это демонстрация.</strong> Платежи настоящие: с вашей карты спишутся реальные деньги, а вернуть их через эту страницу нельзя. <span lang="en">Demo only: payments are real and cannot be refunded from this page.</span></p>
+</div>
+<div id="download-bar" class="wrap download-bar" hidden>
+  <a id="download-link" href="/download/payme-demo.zip" download>Скачать код (zip)</a> <span id="download-meta" class="note"></span>
+</div>
+<div id="missing" class="wrap" hidden></div>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Сценарии">
+    <button role="tab" data-tab="fields" aria-selected="true"><svg class="ic"><use href="#i-card"/></svg>Поля PayMe на нашей странице</button>
+    <button role="tab" data-tab="donation"><svg class="ic"><use href="#i-heart"/></svg>Пожертвование</button>
+    <button role="tab" data-tab="purchase"><svg class="ic"><use href="#i-bag"/></svg>Покупка</button>
+    <button role="tab" data-tab="invoice"><svg class="ic"><use href="#i-link"/></svg>Счёт по ссылке</button>
+    <button role="tab" data-tab="subscription"><svg class="ic"><use href="#i-repeat"/></svg>Подписка</button>
+    <button role="tab" data-tab="page"><svg class="ic"><use href="#i-window"/></svg>Страница PayMe</button>
+  </nav>
+
+  <div class="grid">
+    <section class="col-main">
+      <!-- Hosted fields: the default and the shortest form, laid out as one narrow centred column -->
+      <form class="card paycard" data-panel="fields" id="fields-form">
+        <div class="pay">
+          <div id="fields-missing" class="warn" hidden></div>
+          <label class="amount"><span class="sr">Сумма, €</span>
+            <span class="amount-row"><input name="amount" id="amount-input" inputmode="decimal" value="55" required autocomplete="off"><span class="cur" aria-hidden="true">€</span></span>
+          </label>
+          <label class="pf">Почта<input name="email" type="email" autocomplete="email" placeholder="you@example.com" value="buyer@example.com" required></label>
+          <div class="pf">
+            <span class="pf-label">Данные карты</span>
+            <div class="cardbox">
+              <div class="cb-num">
+                <div id="card-number" class="hf-slot"></div>
+                <span class="brands" aria-hidden="true">
+                  <svg viewBox="0 0 32 20" data-brand="visa"><rect width="32" height="20" rx="3" fill="#1a3a8f"/><text x="16" y="14" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-style="italic" font-size="9" fill="#fff">VISA</text></svg>
+                  <svg viewBox="0 0 32 20" data-brand="mastercard"><rect width="32" height="20" rx="3" fill="#f4f5f7"/><circle cx="12.5" cy="10" r="6" fill="#e5322d"/><circle cx="19.5" cy="10" r="6" fill="#f5a01a" fill-opacity=".9"/></svg>
+                  <svg viewBox="0 0 32 20" data-brand="amex"><rect width="32" height="20" rx="3" fill="#2b7fd0"/><text x="16" y="13.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#fff">AMEX</text></svg>
+                </span>
+              </div>
+              <div class="cb-row">
+                <div id="card-expiry" class="hf-slot"></div>
+                <div id="card-cvv" class="hf-slot"></div>
+              </div>
+            </div>
+          </div>
+          <p id="fields-msg" class="msg err-small" role="status"></p>
+          <button class="primary pay-btn" type="submit" id="fields-pay" disabled>Оплатить</button>
+          <p class="lock"><svg class="ic"><use href="#i-lock"/></svg>Данные карты вводятся в защищённых полях PayMe и к нам не попадают</p>
+          <p id="fields-note" class="note centered"></p>
+          <p class="by">Оплата через PayMe</p>
+        </div>
+      </form>
+
+      <!-- Donation -->
+      <form class="card" data-panel="donation" data-kind="donation" hidden>
+        <h2>Пожертвование</h2>
+        <p class="lead">Свободная сумма, страница PayMe внутри нашей; имя и почту подставляем сами, но PayMe всё равно покажет свои поля имени и телефона: документация не даёт их скрыть.</p>
+        <div class="fields">
+          <label>Сумма, €<input name="amount" inputmode="decimal" value="55" required></label>
+          <label>Почта<input name="email" type="email" autocomplete="email" value="donor@example.com" required></label>
+        </div>
+        <details class="more">
+          <summary>Дополнительно</summary>
+          <div class="fields">
+            <label>Способ оплаты
+              <select name="method">
+                <option value="credit-card">Карта</option>
+                <option value="multi">Выбор у покупателя (карта, Bit, Apple Pay, Google Pay)</option>
+                <option value="bit">Bit</option>
+                <option value="apple-pay">Apple Pay</option>
+                <option value="google-pay">Google Pay</option>
+              </select>
+            </label>
+          </div>
+          <p class="note">Bit, Apple Pay и Google Pay работают, только если сервис включён в аккаунте продавца. Иначе PayMe ответит ошибкой 720.</p>
+        </details>
+        <button class="primary" type="submit">Перейти к оплате</button>
+      </form>
+
+      <!-- Purchase -->
+      <form class="card" data-panel="purchase" data-kind="purchase" hidden>
+        <h2>Покупка</h2>
+        <p class="lead">Товар с фиксированной ценой, итог считает сервер; имя и почту подставляем сами, но PayMe всё равно покажет свои поля имени и телефона: документация не даёт их скрыть.</p>
+        <div class="fields">
+          <label>Товар<select name="productId" id="product"></select></label>
+          <label>Количество<input name="qty" type="number" min="1" max="10" value="1"></label>
+          <label>Почта<input name="email" type="email" autocomplete="email" value="buyer@example.com" required></label>
+        </div>
+        <p class="sum">Итого: <strong id="purchase-total"></strong></p>
+        <details class="more">
+          <summary>Дополнительно</summary>
+          <div class="fields">
+            <label>Способ оплаты<select name="method"><option value="credit-card">Карта</option><option value="multi">Выбор у покупателя</option></select></label>
+          </div>
+        </details>
+        <button class="primary" type="submit">Оплатить</button>
+      </form>
+
+      <!-- Invoice link -->
+      <form class="card" data-panel="invoice" data-kind="invoice" hidden>
+        <h2>Счёт по ссылке</h2>
+        <p class="lead">Сумма и назначение дают ссылку на оплату, которую можно отправить; страница PayMe по ссылке всё равно покажет свои поля имени и телефона: документация не даёт их скрыть.</p>
+        <div class="fields">
+          <label>Сумма, €<input name="amount" inputmode="decimal" value="250" required></label>
+          <label>Назначение<input name="purpose" value="Invoice for a workshop" required></label>
+          <label>Почта плательщика<input name="email" type="email" autocomplete="email" value="payer@example.com" required></label>
+        </div>
+        <details class="more">
+          <summary>Дополнительно</summary>
+          <div class="fields">
+            <label>Действует часов<input name="expiryHours" type="number" min="1" max="720" value="24"></label>
+            <label>Способ оплаты<select name="method"><option value="multi">Выбор у покупателя</option><option value="credit-card">Карта</option></select></label>
+          </div>
+          <label class="check" id="notify-row"><input type="checkbox" name="notify"> Попросить PayMe отправить ссылку на почту (sale_send_notification)</label>
+        </details>
+        <button class="primary" type="submit">Создать ссылку</button>
+        <div id="invoice-result" class="result" hidden></div>
+      </form>
+
+      <!-- Subscription -->
+      <form class="card" data-panel="subscription" data-kind="subscription" hidden>
+        <h2>Подписка</h2>
+        <p class="lead">Регулярное пожертвование, PayMe сам списывает каждый период; его страница всё равно покажет свои поля имени и телефона: документация не даёт их скрыть.</p>
+        <div class="fields">
+          <label>Сумма за период, €<input name="amount" inputmode="decimal" value="30" required></label>
+          <label>Почта<input name="email" type="email" autocomplete="email" value="donor@example.com" required></label>
+        </div>
+        <details class="more">
+          <summary>Дополнительно</summary>
+          <div class="fields">
+            <label>Период<select name="interval" id="interval"></select></label>
+            <label>Сколько платежей<input name="iterations" type="number" min="1" max="54" placeholder="без конца"></label>
+          </div>
+        </details>
+        <p id="sub-note" class="note" hidden>Подписка списывает деньги каждый период, и на этой странице её нельзя отменить.</p>
+        <button class="primary" type="submit">Оформить подписку</button>
+      </form>
+
+      <!-- Hosted payment page, two ways -->
+      <form class="card" data-panel="page" data-kind="page" hidden>
+        <h2>Страница PayMe</h2>
+        <p class="lead">Карта вводится на странице PayMe внутри нашей или по переходу; почту и имя подставляем сами, но PayMe всё равно покажет свои поля имени и телефона: документация не даёт их скрыть.</p>
+        <div class="fields">
+          <label>Сумма, €<input name="amount" inputmode="decimal" value="100" required></label>
+          <label>Почта<input name="email" type="email" autocomplete="email" value="buyer@example.com" required></label>
+          <label>Подача
+            <select name="presentation"><option value="iframe">Внутри страницы (iframe)</option><option value="redirect">Переход на страницу PayMe</option></select>
+          </label>
+        </div>
+        <details class="more">
+          <summary>Дополнительно</summary>
+          <div class="fields">
+            <label>Что оплачивается<input name="purpose" value="Card payment (demo)"></label>
+          </div>
+          <p class="note">Некоторые банки блокируют экран 3D Secure внутри iframe, тогда используйте ссылку «Открыть в новом окне».</p>
+        </details>
+        <button class="primary" type="submit">Оплатить</button>
+      </form>
+
+      <div id="test-cards" class="card hint"></div>
+
+      <section id="pane" class="card pane" hidden>
+        <div class="pane-head">
+          <strong id="pane-title"></strong>
+          <span id="pane-status" class="chip"></span>
+        </div>
+        <p id="pane-msg" class="msg" role="status"></p>
+        <iframe id="pane-frame" title="Страница оплаты PayMe" allow="payment *"></iframe>
+        <p class="pane-foot"><a id="pane-open" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Открыть в новом окне</a></p>
+      </section>
+    </section>
+
+    <aside class="col-log">
+      <div class="card">
+        <div class="log-head">
+          <h2 id="journal-title">Журнал платежей</h2>
+          <button id="log-refresh" class="ghost" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Обновить</button>
+        </div>
+        <p class="note" id="callback-note"></p>
+        <ul id="log" class="log"></ul>
+        <p id="log-empty" class="note">Пока пусто. Платежи живут в памяти сервера и пропадают при перезапуске.</p>
+      </div>
+      <div class="card" id="debug-card">
+        <details id="debug-details">
+          <summary><h2>Лог</h2><span id="debug-count" class="note"></span></summary>
+          <p class="note">Что делает браузер и что уходит в PayMe. Данные карты сюда не попадают, ключи, почта и токен скрыты частично. Сначала новые записи.</p>
+          <div class="log-tools">
+            <button id="debug-copy" class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>Копировать всё</button>
+            <button id="debug-clear" class="ghost" type="button">Очистить</button>
+          </div>
+          <details class="more" id="debug-more">
+            <summary>Дополнительно</summary>
+            <label class="check"><input type="checkbox" id="opt-validate" checked> Проверять карту при создании токена (buyerPerformValidation: по документации включено)</label>
+            <label class="check"><input type="checkbox" id="opt-permanent" checked> Постоянный токен (tokenIsPermanent: по документации включено)</label>
+            <p class="note">Это пробы для следующей попытки: поля PayMe создаются заново с выбранными значениями. Документация не говорит, что снятие галочек лечит ошибку.</p>
+          </details>
+          <ol id="debug-list" class="debug"></ol>
+        </details>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<dialog id="refund-dlg">
+  <form method="dialog" id="refund-form">
+    <h3>Вернуть деньги</h3>
+    <p id="refund-info"></p>
+    <label>Сумма возврата, € <input id="refund-amount" inputmode="decimal" placeholder="весь остаток"></label>
+    <p class="note">Пусто — вернуть всё. Частичный возврат — от 5,00 €. Возврат нельзя отменить.</p>
+    <p id="refund-err" class="msg err"></p>
+    <div class="dlg-actions">
+      <button type="button" class="ghost" id="refund-cancel">Отмена</button>
+      <button type="submit" class="primary" id="refund-go">Вернуть</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
