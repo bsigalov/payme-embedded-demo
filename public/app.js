@@ -109,9 +109,6 @@ const mine = () => { try { return JSON.parse(sessionStorage.getItem(MINE) || '[]
 const keepMine = (list) => { try { sessionStorage.setItem(MINE, JSON.stringify(list.slice(0, 30))); } catch { /* storage may be blocked: the journal then lasts until reload */ } };
 function setupPublic() {
   $('#public-note').hidden = false;
-  $('#debug-card')?.remove();
-  $('#refund-dlg')?.remove();
-  $('#notify-row')?.remove();
   $('#sub-note').hidden = false;
   $('#journal-title').textContent = 'Ваши платежи';
   $('#log-empty').textContent = 'Здесь появятся платежи, сделанные в этом окне браузера. Чужих платежей страница не показывает.';

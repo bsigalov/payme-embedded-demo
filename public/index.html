@@ -152,7 +152,7 @@
             <label>Действует часов<input name="expiryHours" type="number" min="1" max="720" value="24"></label>
             <label>Способ оплаты<select name="method"><option value="multi">Выбор у покупателя</option><option value="credit-card">Карта</option></select></label>
           </div>
-          <label class="check" id="notify-row"><input type="checkbox" name="notify"> Попросить PayMe отправить ссылку на почту (sale_send_notification)</label>
+          <!--public:off--><label class="check" id="notify-row"><input type="checkbox" name="notify"> Попросить PayMe отправить ссылку на почту (sale_send_notification)</label><!--/public:off-->
         </details>
         <button class="primary" type="submit">Создать ссылку</button>
         <div id="invoice-result" class="result" hidden></div>
@@ -221,6 +221,7 @@
         <ul id="log" class="log"></ul>
         <p id="log-empty" class="note">Пока пусто. Платежи живут в памяти сервера и пропадают при перезапуске.</p>
       </div>
+      <!--public:off-->
       <div class="card" id="debug-card">
         <details id="debug-details">
           <summary><h2>Лог</h2><span id="debug-count" class="note"></span></summary>
@@ -238,10 +239,12 @@
           <ol id="debug-list" class="debug"></ol>
         </details>
       </div>
+      <!--/public:off-->
     </aside>
   </div>
 </main>
 
+<!--public:off-->
 <dialog id="refund-dlg">
   <form method="dialog" id="refund-form">
     <h3>Вернуть деньги</h3>
@@ -255,6 +258,7 @@
     </div>
   </form>
 </dialog>
+<!--/public:off-->
 
 <script src="/app.js" type="module"></script>
 </body>

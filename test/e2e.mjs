@@ -524,6 +524,8 @@ async function publicRun(browser) {
   const home = await call('GET', '/', '198.51.100.13');
   const csp = home.headers.get('content-security-policy');
   assert.ok(csp.includes("script-src 'self' https://cdn.payme.io") && csp.includes("frame-src 'self' https://hf.payme.io") && csp.includes("frame-ancestors 'self'"));
+  const homeHtml = await home.text();
+  for (const x of ['refund-dlg', 'debug-card', 'debug-list', 'Вернуть', 'notify', 'public:off']) assert.ok(!homeHtml.includes(x), `the public page itself holds no ${x}`);
   assert.equal(home.headers.get('x-content-type-options'), 'nosniff'); assert.equal(home.headers.get('x-frame-options'), 'SAMEORIGIN');
   assert.ok((await call('GET', '/api/config', '198.51.100.13')).headers.get('x-content-type-options') === 'nosniff');
   const hostCode = (host) => new Promise((ok, no) => { const q = httpRequest({ host: '127.0.0.1', port: srv.port, path: '/', headers: { host } }, (res) => { res.resume(); ok(res.statusCode); }); q.on('error', no); q.end(); });

@@ -447,7 +447,10 @@ const server = createServer(async (req, res) => {
     if (m === 'GET' && FILES[p]) {
       const [file, type] = FILES[p];
       res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', ...(file === 'index.html' ? { 'content-security-policy': CSP } : {}) });
-      return res.end(await readFile(join(DIR, 'public', file)));
+      let page = await readFile(join(DIR, 'public', file));
+      // PUBLIC_MODE: the log panel, the refund dialog and the «send by email» switch are cut out of the page itself, not just hidden by a script
+      if (PUBLIC_MODE && file === 'index.html') page = page.toString().replace(/<!--public:off-->[\s\S]*?<!--\/public:off-->/g, '');
+      return res.end(page);
     }
     if (p === '/api/config' && m === 'GET') return await config(res);
     if (p === '/api/debug-log' && (m === 'GET' || m === 'POST')) return await debugApi(req, res, m);
